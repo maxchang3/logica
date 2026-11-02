@@ -1,6 +1,6 @@
 # logica
 
-Extends Typst's math notation with logic symbols and optional shorthands.
+Extends Typst with logic notation and optional math shorthands.
 
 ```typst
 #import "@preview/logica:0.0.1": *
