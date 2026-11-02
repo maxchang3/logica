@@ -20,7 +20,7 @@ $
 
 We provide aliases and variants for Typst's built-in symbols:
 
-| Name | Built-in symbol | Output |
+| Name | Built-in symbol | Preview |
 | --- | --- | --- |
 | `Box`, `Diamond` | `sym.square`, `sym.diamond` | $\square,\ \Diamond$ |
 | `vdash`, `vdash.not`, `vdash.triple` | `sym.tack.r`, `sym.tack.r.not`, `sym.tack.rrr` | $\vdash,\ \nvdash,\ \mathrel{⫢}$ |
@@ -30,7 +30,7 @@ We provide aliases and variants for Typst's built-in symbols:
 
 We also add the following notation and typesetting helpers:
 
-| Name | Output |
+| Name | Preview |
 | --- | --- |
 | `strictif` | $\mathrel{⥽}$ |
 | `boxright`, `diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
@@ -52,7 +52,7 @@ Gamma |= phi quad Gamma |!= psi \
 $
 ```
 
-Output:
+Preview:
 
 $$
 \begin{aligned}
