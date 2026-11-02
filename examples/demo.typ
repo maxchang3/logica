@@ -8,7 +8,7 @@ Symbols:
 $ Gamma vdash phi quad Gamma vdash.not psi quad Gamma vdash.triple phi $
 $ Gamma models phi quad Gamma models.not psi $
 $ Box phi -> Diamond phi quad phi strictif psi $
-$ wp(A) quad verum quad falsum $
+$ verum quad falsum $
 $ oldneg phi quad oldneg oldneg phi $
 $ phi nand psi quad phi nor psi $
 

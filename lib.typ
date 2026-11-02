@@ -27,8 +27,6 @@
 
 /* Additional notation */
 
-/// Script p, commonly used for power sets.
-#let wp = symbol("℘")
 /// Falsity.
 #let falsum = sym.bot
 /// Truth.

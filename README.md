@@ -28,7 +28,6 @@ $
 | `verum`, `falsum` | $\top,\ \bot$ |
 | `nand`, `nor` | $\uparrow,\ \downarrow$ |
 | `oldneg` | $\mathord{\sim}$ |
-| `wp` | $\wp$ |
 | `denote(x)` | $\mathopen{⟦}x\mathclose{⟧}$ |
 | `cornerquote(x)` | $\ulcorner x \urcorner$ |
 
