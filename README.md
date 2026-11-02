@@ -18,15 +18,22 @@ $
 
 ## Notation
 
+We provide aliases and variants for Typst's built-in symbols:
+
+| Name | Typst equivalent | Output |
+| --- | --- | --- |
+| `Box`, `Diamond` | `sym.square`, `sym.diamond` | $\square,\ \Diamond$ |
+| `vdash`, `vdash.not`, `vdash.triple` | `sym.tack.r`, `sym.tack.r.not`, `sym.tack.rrr` | $\vdash,\ \nvdash,\ \mathrel{⫢}$ |
+| `models`, `models.not` | `sym.tack.rr`, `sym.tack.rr.not` | $\vDash,\ \nvDash$ |
+| `verum`, `falsum` | `sym.top`, `sym.bot` | $\top,\ \bot$ |
+| `nand`, `nor` | `sym.arrow.t`, `sym.arrow.b` | $\uparrow,\ \downarrow$ |
+
+We also add the following notation and typesetting helpers:
+
 | Name | Output |
 | --- | --- |
-| `Box`, `Diamond` | $\square,\ \Diamond$ |
-| `vdash`, `vdash.not`, `vdash.triple` | $\vdash,\ \nvdash,\ \mathrel{⫢}$ |
-| `models`, `models.not` | $\vDash,\ \nvDash$ |
 | `strictif` | $\mathrel{⥽}$ |
 | `boxright`, `diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
-| `verum`, `falsum` | $\top,\ \bot$ |
-| `nand`, `nor` | $\uparrow,\ \downarrow$ |
 | `oldneg` | $\mathord{\sim}$ |
 | `denote(x)` | $\mathopen{⟦}x\mathclose{⟧}$ |
 | `cornerquote(x)` | $\ulcorner x \urcorner$ |
