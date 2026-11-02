@@ -49,9 +49,11 @@ $
 Output:
 
 $$
+\begin{aligned}
 \Gamma \vdash \phi \quad \Gamma \nvdash \psi \\
 \Gamma \vDash \phi \quad \Gamma \nvDash \psi \\
 \Box \phi \rightarrow \Diamond \phi
+\end{aligned}
 $$
 
 Powered by [quick-maths](https://github.com/EpicEricEE/typst-quick-maths).
