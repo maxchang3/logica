@@ -20,7 +20,7 @@ $
 
 We provide aliases and variants for Typst's built-in symbols:
 
-| Name | Typst equivalent | Output |
+| Name | Built-in symbol | Output |
 | --- | --- | --- |
 | `Box`, `Diamond` | `sym.square`, `sym.diamond` | $\square,\ \Diamond$ |
 | `vdash`, `vdash.not`, `vdash.triple` | `sym.tack.r`, `sym.tack.r.not`, `sym.tack.rrr` | $\vdash,\ \nvdash,\ \mathrel{⫢}$ |
