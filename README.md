@@ -15,6 +15,8 @@ $
 	<img src="assets/intro.svg" alt="Notation preview">
 </p>
 
+See [examples/demo.typ](examples/demo.typ) for a complete example.
+
 ## Notation
 
 We provide aliases and variants for Typst's built-in symbols:
@@ -103,8 +105,6 @@ $$
 $$
 
 Powered by [quick-maths](https://github.com/EpicEricEE/typst-quick-maths).
-
-See [examples/demo.typ](examples/demo.typ) for a complete example.
 
 ## Development
 
