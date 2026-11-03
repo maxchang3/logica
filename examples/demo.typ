@@ -28,10 +28,20 @@ Scoped shorthands:
 #logica-shorthands[
   $ Gamma |- phi quad Gamma |!- psi $
   $ Gamma |= phi quad Gamma |!= psi $
-  $ Gamma |-_L phi quad Gamma |=_M phi $
+  $ Gamma ||- phi quad Gamma ||!- psi $
+  $ Gamma ||= phi quad Gamma ||!= psi $
+  $ Gamma |||- phi $
+  $ Gamma |-_L phi quad Gamma |=^n psi $
   $ [] phi -> <> phi quad [] (phi -> <> psi) $
   $ frac(Gamma |- phi, Gamma |= phi) $
 ]
 
 Outside shorthand scope:
 $ [] quad <> quad Gamma |- phi $
+
+Show-rule scope:
+#[
+  #show: logica-shorthands
+  $ [] phi -> <> phi quad Gamma |- phi $
+  $ || -x || quad ||x|| = 1 quad |x| - y quad A || B $
+]

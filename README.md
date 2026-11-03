@@ -10,19 +10,19 @@ We provide aliases and variants for Typst's built-in symbols:
 
 | Name | Built-in symbol | Preview |
 | --- | --- | --- |
-| `Box`, `Diamond` | `sym.square`, `sym.diamond` | $\square,\ \Diamond$ |
-| `verum`, `falsum` | `sym.top`, `sym.bot` | $\top,\ \bot$ |
-| `nand`, `nor` | `sym.arrow.t`, `sym.arrow.b` | $\uparrow,\ \downarrow$ |
+| `Box`, `Diamond` | `sym.square`, `sym.diamond` | ![Necessity and possibility](assets/modal.svg) |
+| `verum`, `falsum` | `sym.top`, `sym.bot` | ![Truth and falsity](assets/truth.svg) |
+| `nand`, `nor` | `sym.arrow.t`, `sym.arrow.b` | ![NAND and NOR](assets/nand-nor.svg) |
 
 We also add the following notation:
 
 | Name | Preview |
 | --- | --- |
-| `strictif` | $\mathrel{⥽}$ |
+| `strictif` | ![Strict implication](assets/strictif.svg) |
 | `Boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
-| `oldneg` | $\mathord{\sim}$ |
-| `corner(x)` | $\ulcorner x \urcorner$ |
-| `turnstile(...)` | $\vdash$ |
+| `oldneg` | ![Traditional negation](assets/oldneg.svg) |
+| `corner(x)` | ![Corner quotes](assets/corner.svg) |
+| `turnstile(...)` | ![Drawn turnstile](assets/turnstile.svg) |
 
 ## Corner quotes
 
@@ -64,27 +64,39 @@ Inspired by the LaTeX [turnstile package](https://ctan.org/pkg/turnstile).
 
 ## Optional shorthands
 
-Enable shorthands in the current scope:
+`logica-shorthands` replaces the following sequences in math with symbols from
+the current math font. Importing the package alone does not enable them.
+
+| Shorthand | Preview | Shorthand | Preview |
+| --- | --- | --- | --- |
+| `[]` | ![□](assets/shorthand-box.svg) | `\|=` | ![⊨](assets/shorthand-tack-rr.svg) |
+| `<>` | ![◇](assets/shorthand-diamond.svg) | `\|!=` | ![⊭](assets/shorthand-tack-rr-not.svg) |
+| `\|-` | ![⊢](assets/shorthand-tack-r.svg) | `\|\|-` | ![⊩](assets/shorthand-forces.svg) |
+| `\|!-` | ![⊬](assets/shorthand-tack-r-not.svg) | `\|\|!-` | ![⊮](assets/shorthand-forces-not.svg) |
+| `\|\|=` | ![⊫](assets/shorthand-u22ab.svg) | `\|\|!=` | ![⊯](assets/shorthand-u22af.svg) |
+| `\|\|\|-` | ![⊪](assets/shorthand-u22aa.svg) | | |
+
+Enable them with a show rule for the rest of the current scope:
 
 ```typst
+#import "@preview/logica:0.0.1": logica-shorthands
 #show: logica-shorthands
 
 $
 Gamma |- phi quad Gamma |!- psi \
 Gamma |= phi quad Gamma |!= psi \
-[] phi -> <> phi
+Gamma ||- phi quad Gamma ||!- psi \
+Gamma ||= phi quad Gamma ||!= psi \
+Gamma |||- phi \
+[] phi -> <> phi \
+Gamma |-_L phi quad Gamma |=^n psi \
+frac(Gamma |- phi, Delta |= psi)
 $
 ```
 
-Preview:
-
-$$
-\begin{aligned}
-\Gamma \vdash \phi \quad \Gamma \nvdash \psi \\
-\Gamma \vDash \phi \quad \Gamma \nvDash \psi \\
-\Box \phi \rightarrow \Diamond \phi
-\end{aligned}
-$$
+<p align="center">
+	<img src="assets/shorthands.svg" alt="All eleven shorthands, with examples of subscripts, superscripts, and a fraction">
+</p>
 
 Powered by [quick-maths](https://github.com/EpicEricEE/typst-quick-maths).
 

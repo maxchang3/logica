@@ -9,4 +9,4 @@ description = "Extends Typst with logic notation and optional math shorthands."
 keywords = ["logic", "notation", "modal-logic", "shorthands"]
 categories = ["utility"]
 disciplines = ["mathematics", "philosophy", "computer-science"]
-exclude = ["/examples/**", "/tests/**"]
+exclude = ["/examples/**", "/tests/**", "/scripts/**"]
