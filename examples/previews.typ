@@ -1,4 +1,4 @@
-#import "../src/lib.typ": *
+#import "@preview/logica:0.0.1": *
 #set page(width: auto, height: auto, margin: 4pt, fill: none)
 #set text(size: 16pt)
 

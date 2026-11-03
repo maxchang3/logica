@@ -1,4 +1,4 @@
-#import "../src/lib.typ": *
+#import "@preview/logica:0.0.1": *
 #set page(width: 180mm, height: auto, margin: 15mm)
 
 = logica 0.0.1
