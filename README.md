@@ -57,7 +57,9 @@ $ X_(cornerquote(phi)) $
 </p>
 
 
-Powered by [mannot](https://typst.app/universe/package/mannot/), inspired by [Corner quotes for Gödel numbers](https://logicmatters.net/latex-for-logicians/corner-quotes.html). See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the underlying layout issue.
+Powered by [mannot](https://typst.app/universe/package/mannot/), inspired by [Corner quotes for Gödel numbers](https://logicmatters.net/latex-for-logicians/corner-quotes.html). 
+
+See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the underlying layout issue.
 
 ## Drawn turnstiles
 
