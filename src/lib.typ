@@ -3,11 +3,9 @@
 /* Modal notation */
 
 /// Modal necessity.
-/// -> symbol
 #let Box = sym.square
 
 /// Modal possibility.
-/// -> symbol
 #let Diamond = sym.diamond
 
 /* Logical relations */
@@ -15,29 +13,23 @@
 #import "turnstile.typ": turnstile
 
 /// Fish-hook notation for strict implication.
-/// -> symbol
 #let strictif = symbol("⥽")
 
 /* Additional notation */
 
 /// Falsity.
-/// -> symbol
 #let falsum = sym.bot
 
 /// Truth.
-/// -> symbol
 #let verum = sym.top
 
 /// Logical NAND.
-/// -> symbol
 #let nand = sym.arrow.t
 
 /// Logical NOR.
-/// -> symbol
 #let nor = sym.arrow.b
 
 /// Traditional tilde negation (∼), with ordinary-symbol spacing.
-/// -> content
 #let oldneg = math.class("normal", sym.tilde.op)
 
 #import "corner.typ": corner
@@ -58,11 +50,9 @@
 })
 
 /// Lewis would-counterfactual, composed from □ and → with relation spacing.
-/// -> content
 #let Boxright = _counterfactual(sym.square, 0.14em)
 
 /// Lewis might-counterfactual, composed from ◇ and → with relation spacing.
-/// -> content
 #let Diamondright = _counterfactual(sym.diamond, 0.16em)
 
 /// Enables optional logic shorthands within the supplied content.
