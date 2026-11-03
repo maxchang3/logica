@@ -3,16 +3,15 @@
 
 #let _origin = top + left
 
-// Conservative mappings only: never substitute a positive symbol for an
-// unmapped negated form. Key order: left, horizontal, right.
+// Unicode equivalents for known combinations. Key order: left, horizontal, right.
 #let _unicode = (
-  "110": ("⊢", "⊬"),
-  "120": ("⊨", "⊭"),
-  "210": ("⊩", "⊮"),
-  "220": ("⊫", "⊯"),
-  "310": ("⊪", none),
-  "130": ("⫢", none),
-  "011": ("⊣", none),
+  "110": "⊢",
+  "120": "⊨",
+  "210": "⊩",
+  "220": "⊫",
+  "310": "⊪",
+  "130": "⫢",
+  "011": "⊣",
 )
 
 /// Draws a turnstile with relation spacing and optional centered labels.
@@ -28,7 +27,6 @@
 ///   Stroke counts also accept single-digit text produced by math-mode arguments.
 /// - above (content, none): Label centered above the horizontal strokes.
 /// - below (content, none): Label centered below the horizontal strokes.
-/// - negated (bool): Whether to add a diagonal negation stroke.
 /// - copy-text (str, content, auto, none): PDF copy text. Defaults to `auto`,
 ///   which maps known combinations to Unicode. A string overrides the mapping;
 ///   `none` or an empty string disables the transparent text layer.
@@ -51,7 +49,6 @@
   right: 0,
   above: none,
   below: none,
-  negated: false,
   copy-text: auto,
   width: 0.55em,
   height: 0.72em,
@@ -73,7 +70,6 @@
     n
   }
   let (left, horizontal, right) = (left, horizontal, right).map(count)
-  assert(type(negated) == bool, message: "turnstile: negated must be a boolean")
   assert(
     baseline == auto or type(baseline) == length,
     message: "turnstile: baseline must be auto or a length",
@@ -87,7 +83,7 @@
   )
   let copy-text = if copy-text == auto {
     let key = str(left) + str(horizontal) + str(right)
-    _unicode.at(key, default: (none, none)).at(if negated { 1 } else { 0 })
+    _unicode.at(key, default: none)
   } else { copy-text }
 
   math.class("relation", context {
@@ -118,18 +114,12 @@
     let lower = label(below)
     let upper-size = measure(upper)
     let lower-size = measure(lower)
-    // Width is a minimum. Keep closing stems and the full negation stroke
-    // inside the box even when width is smaller than the stroke thickness.
+    // Keep closing stems inside the box even when width is below stroke thickness.
     let label-width = (
       calc.max(upper-size.width, lower-size.width)
         + if above != none or below != none { 2 * label-padding } else { 0pt }
     )
-    let horizontal-width = calc.max(
-      width,
-      thickness,
-      label-width,
-      if negated { 0.26 * em + thickness } else { 0pt },
-    )
+    let horizontal-width = calc.max(width, thickness, label-width)
     let span(n) = if n == 0 { 0pt } else { n * thickness + (n - 1) * gap }
     let left-span = span(left)
     let right-span = span(right)
@@ -147,13 +137,6 @@
     let horizontal-end = horizontal-start + horizontal-width
     let total-width = horizontal-end + calc.max(0pt, right-span - thickness)
     let side-bearing = 0.06 * em
-    let slash-height = calc.max(height, 2 * horizontal-half + 0.18 * em)
-    // Include the slash in the layout bounds even with no vertical strokes.
-    // Butt caps still extend perpendicular to the diagonal's centre line.
-    if negated {
-      top-extent = calc.max(top-extent, (slash-height + thickness) / 2)
-      bottom-extent = calc.max(bottom-extent, (slash-height + thickness) / 2)
-    }
     let baseline = if baseline == auto {
       // A single large-class glyph is centered on the font's math axis.
       // Measure its ascent and descent with struts sharing its baseline.
@@ -206,18 +189,6 @@
       }
       for i in range(right) {
         bar(horizontal-end - thickness + i * (thickness + gap), top-extent - height / 2, thickness, height)
-      }
-      if negated {
-        place(
-          _origin,
-          dx: side-bearing + horizontal-start + horizontal-width / 2 - 0.13 * em,
-          dy: top-extent + slash-height / 2,
-          line(start: (0pt, 0pt), end: (0.26 * em, -slash-height), stroke: (
-            paint: ink,
-            thickness: thickness,
-            cap: "butt",
-          )),
-        )
       }
       if above != none {
         place(

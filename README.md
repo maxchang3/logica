@@ -51,12 +51,12 @@ See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the under
 
 $ Gamma turnstile(below: L) phi $
 $ Gamma turnstile(horizontal: 2, above: x comma y comma z comma w, below: "LC") phi $
-$ Gamma turnstile(left: 2, negated: #true) phi $
+$ Gamma turnstile(left: 2) phi $
 $ A turnstile(left: 0, right: 1) B $
 ```
 
 <p align="center">
-	<img src="assets/turnstiles.svg" alt="Drawn turnstiles with labels, negation, and a left-facing variant">
+	<img src="assets/turnstiles.svg" alt="Drawn turnstiles with labels, multiple stems, and a left-facing variant">
 </p>
 
 Inspired by the LaTeX [turnstile package](https://ctan.org/pkg/turnstile).

@@ -21,7 +21,7 @@ $ X_(cornerquote(phi)) quad X_(Y_(cornerquote(phi))) $
 
 Drawn turnstiles:
 $ Gamma turnstile(below: L) phi quad Gamma turnstile(horizontal: 2, below: "LC", above: x comma y comma z comma w) phi $
-$ Gamma turnstile(left: 2, negated: #true) phi quad A turnstile(right: 1) B $
+$ Gamma turnstile(left: 2) phi quad A turnstile(right: 1) B $
 $ X_(A turnstile() B) quad X_(Y_(A turnstile() B)) $
 
 Scoped shorthands:
