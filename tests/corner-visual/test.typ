@@ -1,4 +1,4 @@
-#import "/lib.typ": cornerquote
+#import "/src/lib.typ": corner
 #set page(width: 160mm, height: auto, margin: 8mm)
 #set text(size: 13pt)
 
@@ -13,16 +13,16 @@
       ..($phi$.body, $2^2$.body, $x/y$.body, $sum_(i=1)^n x_i$.body,
          $x_(y_(z))$.body, $phi -> psi$.body, $-x$.body, $a+b$.body,
          $sqrt(x^2+y^2)$.body, $mat(1,2;3,4)$.body).map(body =>
-        math.equation(block: true, style(body + h(1em) + cornerquote(body)))
+        math.equation(block: true, style(body + h(1em) + corner(body)))
       ),
     )
   }
   heading(level: 2)[Context, nesting, and outer alignment]
-  $ cornerquote(#context $x/y$) quad cornerquote(cornerquote(#context $x/y$)) $
-  $ cornerquote(cornerquote(cornerquote(cornerquote(cornerquote(cornerquote(cornerquote(cornerquote(x/y)))))))) $
-  $ a &= cornerquote(x/y) \ b &= cornerquote(sum_(i=1)^n x_i) $
-  $ cornerquote(x/y) / cornerquote(a/b) $
-  let quoted = $cornerquote(x/y)$
+  $ corner(#context $x/y$) quad corner(corner(#context $x/y$)) $
+  $ corner(corner(corner(corner(corner(corner(corner(corner(x/y)))))))) $
+  $ a &= corner(x/y) \ b &= corner(sum_(i=1)^n x_i) $
+  $ corner(x/y) / corner(a/b) $
+  let quoted = $corner(x/y)$
   context { let _ = measure(quoted); quoted }
-  text(fill: rgb("245a9a"))[$ cornerquote(#[]) quad cornerquote(phi) $]
+  text(fill: rgb("245a9a"))[$ corner(#[]) quad corner(phi) $]
 }

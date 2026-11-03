@@ -1,4 +1,4 @@
-#import "/lib.typ": cornerquote
+#import "/src/lib.typ": corner
 #import "../assertions.typ": assert-close
 #set text(size: 20pt)
 
@@ -17,7 +17,7 @@
         $x_(y_(z))$.body, $phi -> psi$.body, $sqrt(x^2+y^2)$.body,
       ) {
         let plain = math.equation(style(body))
-        let quoted = math.equation(style(cornerquote(body)))
+        let quoted = math.equation(style(corner(body)))
         let em = measure(math.equation(style(h(1em)))).width
         assert-close(edge(quoted), calc.max(edge(plain), 0.7 * em))
         assert-close(edge(quoted, above: false), edge(plain, above: false))

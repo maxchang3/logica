@@ -1,6 +1,8 @@
 /// Drawn turnstiles with configurable strokes, labels, and math-axis placement.
 /// Inspired by the LaTeX turnstile package.
 
+#import "shared/pdf-copy.typ": copy-layer
+
 #let _origin = top + left
 
 // Unicode equivalents for known combinations. Key order: left, horizontal, right.
@@ -163,21 +165,15 @@
         // Match the selection width to the drawn symbol, including stretched
         // horizontal strokes. Resolve font size explicitly because the nested
         // equation starts a new math-size context. Labels remain separate text.
-        let copy-layer = text(
-          size: em,
-          fill: rgb("#00000000"),
-          top-edge: "bounds",
-          bottom-edge: "bounds",
-          math.equation(copy-text),
-        )
-        let copy-size = measure(copy-layer)
+        let copy-content = copy-layer(copy-text, em)
+        let copy-size = measure(copy-content)
         if copy-size.width > 0pt {
           place(_origin, dx: side-bearing, dy: top-extent - copy-size.height / 2, scale(
             x: total-width / copy-size.width * 100%,
             y: 100%,
             origin: _origin,
             reflow: true,
-            copy-layer,
+            copy-content,
           ))
         }
       }

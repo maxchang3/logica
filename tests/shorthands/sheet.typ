@@ -1,4 +1,4 @@
-#import "/lib.typ": logica-shorthands
+#import "/src/lib.typ": logica-shorthands
 
 #let sheet(expected: false) = {
   set page(width: 180mm, height: auto, margin: 8mm)

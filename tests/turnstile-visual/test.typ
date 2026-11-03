@@ -1,4 +1,4 @@
-#import "/lib.typ": turnstile
+#import "/src/lib.typ": turnstile
 #set page(width: 180mm, height: auto, margin: 12mm)
 #set text(size: 11pt)
 #set par(leading: 0.7em)

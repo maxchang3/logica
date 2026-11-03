@@ -1,4 +1,4 @@
-#import "/lib.typ": turnstile, cornerquote
+#import "/src/lib.typ": turnstile, corner
 
 // catch() covers eager argument validation, not errors raised during layout.
 #{
@@ -14,8 +14,8 @@
     assert(error.contains(message), message: error)
   }
   for body in ($x \ y$.body, $x &= 1$.body) {
-    let error = catch(() => cornerquote(body))
+    let error = catch(() => corner(body))
     assert.ne(error, none)
-    assert(error.contains("cornerquote expects a single math expression"), message: error)
+    assert(error.contains("corner expects a single math expression"), message: error)
   }
 }

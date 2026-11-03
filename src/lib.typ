@@ -40,7 +40,7 @@
 /// -> content
 #let oldneg = math.class("normal", sym.tilde.op)
 
-#import "cornerquote.typ": cornerquote
+#import "corner.typ": corner
 
 // Axis-centering approach inspired by egreg's answer:
 // https://tex.stackexchange.com/questions/139546/is-there-a-logic-symbol-for-counterfactuals

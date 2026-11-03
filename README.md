@@ -21,16 +21,17 @@ We also add the following notation:
 | `strictif` | $\mathrel{⥽}$ |
 | `Boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
 | `oldneg` | $\mathord{\sim}$ |
-| `cornerquote(x)` | $\ulcorner x \urcorner$ |
+| `corner(x)` | $\ulcorner x \urcorner$ |
+| `turnstile(...)` | $\vdash$ |
 
 ## Corner quotes
 
-`cornerquote(body)` draws corner quotes that rise to fit tall expressions and
+`corner(body)` draws corner quotes that rise to fit tall expressions and
 scale in scripts.
 
 ```typst
-$ cornerquote(2^2) quad cornerquote(phi -> psi) $
-$ X_(cornerquote(phi)) $
+$ corner(2^2) quad corner(phi -> psi) $
+$ X_(corner(phi)) $
 ```
 
 <p align="center">

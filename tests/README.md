@@ -9,7 +9,7 @@ tt --use-system-fonts run --warnings promote
 Inspect the `out` and `diff` images before accepting an intentional change:
 
 ```sh
-tt --use-system-fonts update cornerquote-visual turnstile-visual
+tt --use-system-fonts update corner-visual turnstile-visual
 tt --use-system-fonts run --warnings promote
 ```
 

@@ -1,4 +1,4 @@
-#import "/lib.typ": turnstile
+#import "/src/lib.typ": turnstile
 #import "../assertions.typ": assert-close
 #set page(width: auto, height: auto, margin: 0pt)
 

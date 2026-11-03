@@ -1,3 +1,5 @@
+#import "shared/pdf-copy.typ": copy-layer
+
 /// Draws top-aligned corner quotes around a single math expression.
 ///
 /// Inherits the surrounding math style. Supports detached measurement.
@@ -7,7 +9,7 @@
 ///
 /// - body (content): The expression to enclose.
 /// -> content
-#let cornerquote(body) = {
+#let corner(body) = {
   import "@preview/mannot:0.4.0": core-mark
   let align-point = $&$.body.func()
   let has-layout-break(it) = {
@@ -23,7 +25,7 @@
   }
   assert(
     not has-layout-break(body),
-    message: "cornerquote expects a single math expression; "
+    message: "corner expects a single math expression; "
       + "put line breaks and alignment points outside the quotes",
   )
 
@@ -33,7 +35,7 @@
     let gap = 0.08 * em
     let min-height = 0.7 * em
     let stroke = (paint: text.fill, thickness: 0.045 * em, cap: "square")
-    let corner(flipped: false) = box(width: arm, height: arm, {
+    let mark(flipped: false) = box(width: arm, height: arm, {
       place(top + left, line(length: arm, stroke: stroke))
       place(top + left, dx: if flipped { arm } else { 0pt }, line(end: (0pt, arm), stroke: stroke))
     })
@@ -42,13 +44,7 @@
       width: arm + gap,
       height: 0pt,
       baseline: bottom,
-      place(top + left, dy: -min-height, text(
-        size: em,
-        fill: rgb("#00000000"),
-        top-edge: "bounds",
-        bottom-edge: "bounds",
-        math.equation(block: false, math.inline(glyph)),
-      )),
+      place(top + left, dy: -min-height, copy-layer(glyph, em)),
     )
     copy-space(sym.corner.l.t)
     // Detached measurement has no corresponding marker in the document.
@@ -63,8 +59,8 @@
     if rendered {
       core-mark(body, overlay: (width, height, _) => {
         box(width: width, height: height, {
-          place(top + left, dx: -(arm + gap), corner())
-          place(top + right, dx: arm + gap, corner(flipped: true))
+          place(top + left, dx: -(arm + gap), mark())
+          place(top + right, dx: arm + gap, mark(flipped: true))
         })
       })
     } else {
