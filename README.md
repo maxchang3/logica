@@ -64,8 +64,8 @@ Inspired by the LaTeX [turnstile package](https://ctan.org/pkg/turnstile).
 
 ## Optional shorthands
 
-`logica-shorthands` replaces the following sequences in math with symbols from
-the current math font. Importing the package alone does not enable them.
+`logica-shorthands` replaces the following sequences in math with their
+corresponding symbols. Importing the package alone does not enable them.
 
 | Shorthand | Preview | Shorthand | Preview |
 | --- | --- | --- | --- |
