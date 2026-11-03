@@ -33,7 +33,7 @@ We also add the following notation:
 
 | Name | Preview |
 | --- | --- |
-| `VDash`, `VDash.not` | $\VDash,\ \nVDash$ |
+| `VDash`, `VDash.not` | $\mathrel{\text{⊫}},\ \nVDash$ |
 | `Vvdash` | $\Vvdash$ |
 | `strictif` | $\mathrel{⥽}$ |
 | `boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
