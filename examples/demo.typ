@@ -4,15 +4,17 @@
 = logica 0.0.1
 
 Symbols:
-$ Gamma vdash phi quad Gamma vdash.not psi quad Gamma vdash.triple phi $
-$ Gamma models phi quad Gamma models.not psi $
+$ Gamma vdash phi quad Gamma vdash.not psi quad Gamma vDdash phi $
+$ Gamma vDash phi quad Gamma vDash.not psi $
+$ phi dashv Gamma quad Gamma Vdash phi quad Gamma Vdash.not psi quad Gamma Vvdash phi $
+$ Gamma VDash phi quad Gamma VDash.not psi $
 $ Box phi -> Diamond phi quad phi strictif psi $
 $ verum quad falsum $
 $ oldneg phi quad oldneg oldneg phi $
 $ phi nand psi quad phi nor psi $
 
 Counterfactuals:
-$ A boxright B quad A diamondright B $
+$ A boxright B quad A Diamondright B $
 $ X_(A boxright B) quad scripts(boxright)_"PC" $
 
 Scoped shorthands:

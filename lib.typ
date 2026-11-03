@@ -9,18 +9,35 @@
 
 /* Logical relations */
 
-/// Derivability.
+/// Single right turnstile, with a negated variant.
 #let vdash = symbol(
   sym.tack.r,
   ("not", sym.tack.r.not),
-  ("triple", sym.tack.rrr),
 )
 
-/// Satisfaction or semantic consequence.
-#let models = symbol(
+/// Left turnstile.
+#let dashv = sym.tack.l
+
+/// One vertical bar and two horizontal bars, with a negated variant.
+#let vDash = symbol(
   sym.tack.rr,
   ("not", sym.tack.rr.not),
 )
+
+/// Two vertical bars and one horizontal bar, with a negated variant.
+#let Vdash = sym.forces
+
+/// Two vertical bars and two horizontal bars, with a negated variant.
+#let VDash = symbol(
+  "⊫",
+  ("not", "⊯"),
+)
+
+/// Three vertical bars and one horizontal bar.
+#let Vvdash = symbol("⊪")
+
+/// One vertical bar and three horizontal bars.
+#let vDdash = sym.tack.rrr
 
 /// Fish-hook notation for strict implication.
 #let strictif = symbol("⥽")
@@ -54,7 +71,7 @@
 #let boxright = _counterfactual(sym.square, 0.14em)
 
 /// Lewis might-counterfactual, composed from ◇ and → with relation spacing.
-#let diamondright = _counterfactual(sym.diamond, 0.16em)
+#let Diamondright = _counterfactual(sym.diamond, 0.16em)
 
 /// Enables optional logic shorthands within the supplied content.
 ///
@@ -71,8 +88,8 @@
     ($<>$, Diamond),
     ($|!-$, vdash.not),
     ($|-$, vdash),
-    ($|!=$, models.not),
-    ($|=$, models),
+    ($|!=$, vDash.not),
+    ($|=$, vDash),
   )
 
   body

@@ -6,7 +6,7 @@ Extends Typst with logic notation and optional math shorthands.
 #import "@preview/logica:0.0.1": *
 
 $
-Gamma vdash phi quad Gamma models.not psi \
+Gamma vdash phi quad Gamma vDash.not psi \
 Box phi -> Diamond phi quad A boxright B
 $
 ```
@@ -22,8 +22,10 @@ We provide aliases and variants for Typst's built-in symbols:
 | Name | Built-in symbol | Preview |
 | --- | --- | --- |
 | `Box`, `Diamond` | `sym.square`, `sym.diamond` | $\square,\ \Diamond$ |
-| `vdash`, `vdash.not`, `vdash.triple` | `sym.tack.r`, `sym.tack.r.not`, `sym.tack.rrr` | $\vdash,\ \nvdash,\ \mathrel{⫢}$ |
-| `models`, `models.not` | `sym.tack.rr`, `sym.tack.rr.not` | $\vDash,\ \nvDash$ |
+| `vdash`, `vdash.not`, `vDdash` | `sym.tack.r`, `sym.tack.r.not`, `sym.tack.rrr` | $\vdash,\ \nvdash,\ \mathrel{⫢}$ |
+| `dashv` | `sym.tack.l` | $\dashv$ |
+| `vDash`, `vDash.not` | `sym.tack.rr`, `sym.tack.rr.not` | $\vDash,\ \nvDash$ |
+| `Vdash`, `Vdash.not` | `sym.forces`, `sym.forces.not` | $\Vdash,\ \nVdash$ |
 | `verum`, `falsum` | `sym.top`, `sym.bot` | $\top,\ \bot$ |
 | `nand`, `nor` | `sym.arrow.t`, `sym.arrow.b` | $\uparrow,\ \downarrow$ |
 
@@ -31,8 +33,10 @@ We also add the following notation:
 
 | Name | Preview |
 | --- | --- |
+| `VDash`, `VDash.not` | $\VDash,\ \nVDash$ |
+| `Vvdash` | $\Vvdash$ |
 | `strictif` | $\mathrel{⥽}$ |
-| `boxright`, `diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
+| `boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
 | `oldneg` | $\mathord{\sim}$ |
 
 ## Optional shorthands
