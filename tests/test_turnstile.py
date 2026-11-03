@@ -132,20 +132,20 @@ $ tack.r quad script(tack.r) quad sscript(tack.r) $
                 self.assertAlmostEqual(normal_sizes[1][dimension] / normal_sizes[0][dimension], 1.5, delta=0.003)
                 self.assertAlmostEqual(normal_sizes[2][dimension] / normal_sizes[0][dimension], 3, delta=0.003)
 
-    def test_math_axis_and_manual_override(self):
+    def test_math_axis_and_manual_baseline(self):
         # Check the baseline of the final drawing against font MATH AxisHeight,
-        # including each font's script scaling and explicit axis overrides.
+        # including each font's script scaling and explicit baseline overrides.
         for font, font_axis in (("New Computer Modern Math", 0.25), ("STIX Two Math", 0.258)):
             for size in (8, 12, 24):
                 with self.subTest(font=font, size=size):
                     pages = []
-                    expected_axes = []
+                    expected_baselines = []
                     for style in ("inline", "display", "script", "sscript"):
-                        for args, axis in (("", None), ("axis: auto", None),
-                                           ("axis: 0.1em", 0.1), ("axis: 0pt", 0),
-                                           ("axis: -0.1em", -0.1), ("axis: 3pt", "absolute")):
+                        for args, baseline in (("", None), ("baseline: auto", None),
+                                               ("baseline: 0.1em", 0.1), ("baseline: 0pt", 0),
+                                               ("baseline: -0.1em", -0.1), ("baseline: 3pt", "absolute")):
                             pages.append(f'#math.equation(block: true, math.{style}(turnstile({args})))')
-                            expected_axes.append(font_axis if axis is None else axis)
+                            expected_baselines.append(baseline)
                     src = self.source(f'''#set text(size: {size}pt)
 #show math.equation: set text(font: "{font}")
 #show box: it => {{
@@ -158,12 +158,32 @@ $ tack.r quad script(tack.r) quad sscript(tack.r) $
                     result = self.run_typst("eval", "query(metadata).map(it => it.value)", "--in", src)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     frames = json.loads(result.stdout)
-                    self.assertEqual(len(frames), len(expected_axes))
-                    for frame, expected in zip(frames, expected_axes):
+                    self.assertEqual(len(frames), len(expected_baselines))
+                    for frame, expected in zip(frames, expected_baselines):
                         em = frame["height"] / 0.72
-                        actual = frame["height"] / 2 - frame["baseline"]
-                        axis = 3 if expected == "absolute" else expected * em
-                        self.assertAlmostEqual(actual, axis, places=6)
+                        baseline = (frame["height"] / 2 - font_axis * em if expected is None
+                                    else 3 if expected == "absolute" else expected * em)
+                        self.assertAlmostEqual(frame["baseline"], baseline, places=6)
+
+    def test_baseline_includes_labels(self):
+        src = self.source('''#show box: it => {
+  if it.width.length > 0pt {
+    metadata((height: it.height.length.pt(), baseline: it.baseline.shift.length.pt()))
+  }
+  it
+}
+$ turnstile(baseline: #2pt)
+  quad turnstile(baseline: #2pt, above: "Upper", below: frac(1, 2))
+  quad turnstile(above: "Label", below: "Label") $
+''')
+        result = self.run_typst("eval", "query(metadata).map(it => it.value)", "--in", src)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plain, labeled, automatic = json.loads(result.stdout)
+        self.assertGreater(labeled["height"], plain["height"])
+        self.assertEqual(plain["baseline"], 2)
+        self.assertEqual(labeled["baseline"], 2)
+        # Equal upper/lower text bounds make the labeled drawing symmetric.
+        self.assertAlmostEqual(automatic["height"] / 2 - automatic["baseline"], 3, places=6)
 
     def test_label_extension_and_empty_labels(self):
         frames = self.metrics('''
@@ -207,6 +227,10 @@ $ turnstile(horizontal: 2, negated: #true) quad turnstile(paint: #rgb("ab1234"))
             'left: "2"': "line counts",
             "negated: 1": "boolean",
             "copy-text: 42": "copy-text",
+            "baseline: none": "baseline",
+            "baseline: 50%": "baseline",
+            "baseline: top": "baseline",
+            'baseline: "2pt"': "baseline",
             "width: 0em": "dimensions",
             "height: -1em": "dimensions",
             "thickness: 0pt": "dimensions",

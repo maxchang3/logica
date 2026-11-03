@@ -55,4 +55,8 @@
   heading(level: 2)[Copy text overrides and opt-out]
   $ A turnstile(width: #3em) B quad A turnstile(copy-text: #none) B $
   $ A turnstile(left: 3, horizontal: 3, right: 3, copy-text: "CUSTOM") B $
+  heading(level: 2)[Baselines: auto, 0pt, +2pt, -2pt]
+  $ A turnstile() B quad A turnstile(baseline: #0pt) B
+    quad A turnstile(baseline: #2pt) B quad A turnstile(baseline: #(-2pt)) B $
+  $ A turnstile(baseline: #0pt, above: "Upper", below: frac(1, 2)) B $
 }

@@ -19,7 +19,7 @@
 ///
 /// Labels extend the horizontal strokes as needed. Dimensions follow the
 /// surrounding math size, including subscripts and superscripts.
-/// The default math axis follows the current math font; use `axis` to override it.
+/// The default alignment follows the current math font; use `baseline` to override it.
 /// PDF copying behavior can vary between readers.
 ///
 /// - left (int, content): Number of left vertical strokes, from 0 to 3.
@@ -39,8 +39,10 @@
 /// - gap (length): Clear space between parallel strokes.
 /// - label-gap (length): Clear space between labels and horizontal strokes.
 /// - label-padding (length): Padding on each side of a label.
-/// - axis (length, auto): Height of the symbol's center above the baseline.
-///   Defaults to `auto`, which measures the current font's math axis.
+/// - baseline (length, auto): Baseline distance above the bottom of the layout
+///   box, including labels. Positive lengths move the symbol down, as with
+///   `box.baseline`. Defaults to `auto`, which aligns the horizontal strokes'
+///   center with the current font's math axis.
 /// - paint (color, gradient, auto): Stroke paint. Defaults to `auto`, which inherits the text fill.
 /// -> content
 #let turnstile(
@@ -57,7 +59,7 @@
   gap: 0.14em,
   label-gap: 0.1em,
   label-padding: 0.15em,
-  axis: auto,
+  baseline: auto,
   paint: auto,
 ) = {
   let count(n) = {
@@ -72,6 +74,10 @@
   }
   let (left, horizontal, right) = (left, horizontal, right).map(count)
   assert(type(negated) == bool, message: "turnstile: negated must be a boolean")
+  assert(
+    baseline == auto or type(baseline) == length,
+    message: "turnstile: baseline must be auto or a length",
+  )
   let copy-text = if type(copy-text) == content and copy-text.func() == text {
     copy-text.text
   } else { copy-text }
@@ -93,21 +99,7 @@
     let gap = gap.to-absolute()
     let label-gap = label-gap.to-absolute()
     let label-padding = label-padding.to-absolute()
-    let axis = if axis == auto {
-      // A single large-class glyph is centered on the font's math axis.
-      // Measure its ascent and descent with struts sharing its baseline.
-      let probe = text(
-        size: em,
-        top-edge: "bounds",
-        bottom-edge: "bounds",
-        math.equation(block: false, numbering: none, math.inline(math.class("large", sym.bar.v))),
-      )
-      let extent(baseline) = {
-        let strut = box(width: 0pt, height: 2 * em, baseline: baseline)
-        measure(text(top-edge: "bounds", bottom-edge: "bounds", [#probe#strut])).height - 2 * em
-      }
-      (extent(top) - extent(bottom)) / 2
-    } else { axis.to-absolute() }
+    let baseline = if baseline == auto { auto } else { baseline.to-absolute() }
     assert(
       width > 0pt and height > 0pt and thickness > 0pt and gap >= 0pt and label-gap >= 0pt and label-padding >= 0pt,
       message: "turnstile: dimensions must be positive (gaps may be zero)",
@@ -162,13 +154,28 @@
       top-extent = calc.max(top-extent, (slash-height + thickness) / 2)
       bottom-extent = calc.max(bottom-extent, (slash-height + thickness) / 2)
     }
+    let baseline = if baseline == auto {
+      // A single large-class glyph is centered on the font's math axis.
+      // Measure its ascent and descent with struts sharing its baseline.
+      let probe = text(
+        size: em,
+        top-edge: "bounds",
+        bottom-edge: "bounds",
+        math.equation(block: false, numbering: none, math.inline(math.class("large", sym.bar.v))),
+      )
+      let extent(baseline) = {
+        let strut = box(width: 0pt, height: 2 * em, baseline: baseline)
+        measure(text(top-edge: "bounds", bottom-edge: "bounds", [#probe#strut])).height - 2 * em
+      }
+      bottom-extent - (extent(top) - extent(bottom)) / 2
+    } else { baseline }
     let bar(dx, dy, width, height) = place(_origin, dx: side-bearing + dx, dy: dy, rect(
       width: width,
       height: height,
       fill: ink,
       stroke: none,
     ))
-    box(width: total-width + 2 * side-bearing, height: top-extent + bottom-extent, baseline: bottom-extent - axis, {
+    box(width: total-width + 2 * side-bearing, height: top-extent + bottom-extent, baseline: baseline, {
       if copy-text != none and copy-text != "" {
         // Match the selection width to the drawn symbol, including stretched
         // horizontal strokes. Resolve font size explicitly because the nested

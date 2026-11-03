@@ -44,9 +44,7 @@ See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the under
 
 ## Drawn turnstiles
 
-`turnstile(...)` draws a relation with configurable horizontal and vertical
-strokes. Centered labels extend the horizontal strokes as needed, and the
-symbol scales in subscripts and superscripts.
+`turnstile(...)` draws a relation with configurable horizontal and vertical strokes. Centered labels extend the horizontal strokes as needed, and the symbol scales in subscripts and superscripts.
 
 ```typst
 #import "@preview/logica:0.0.1": turnstile
