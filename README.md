@@ -7,7 +7,7 @@ Extends Typst with logic notation and optional math shorthands.
 
 $
 Gamma vdash phi quad Gamma vDash.not psi \
-Box phi -> Diamond phi quad A boxright B
+Box phi -> Diamond phi quad A Boxright B
 $
 ```
 
@@ -38,7 +38,7 @@ We also add the following notation:
 | `VDash`, `VDash.not` | $\mathrel{\text{⊫}},\ \nVDash$ |
 | `Vvdash` | $\Vvdash$ |
 | `strictif` | $\mathrel{⥽}$ |
-| `boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
+| `Boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
 | `oldneg` | $\mathord{\sim}$ |
 | `cornerquote(x)` | $\ulcorner x \urcorner$ |
 

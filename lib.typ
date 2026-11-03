@@ -96,7 +96,7 @@
 
 /// Lewis would-counterfactual, composed from □ and → with relation spacing.
 /// -> content
-#let boxright = _counterfactual(sym.square, 0.14em)
+#let Boxright = _counterfactual(sym.square, 0.14em)
 
 /// Lewis might-counterfactual, composed from ◇ and → with relation spacing.
 /// -> content

@@ -14,8 +14,8 @@ $ oldneg phi quad oldneg oldneg phi $
 $ phi nand psi quad phi nor psi $
 
 Counterfactuals:
-$ A boxright B quad A Diamondright B $
-$ X_(A boxright B) quad scripts(boxright)_"PC" $
+$ A Boxright B quad A Diamondright B $
+$ X_(A Boxright B) quad scripts(Boxright)_"PC" $
 
 Corner quotes:
 $ cornerquote(2^2) quad cornerquote(phi -> psi) $
