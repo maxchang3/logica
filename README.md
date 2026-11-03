@@ -7,8 +7,7 @@ Extends Typst with logic notation and optional math shorthands.
 
 $
 Gamma vdash phi quad Gamma models.not psi \
-Box phi -> Diamond phi quad A boxright B \
-denote(phi)_M quad cornerquote(phi -> psi)
+Box phi -> Diamond phi quad A boxright B
 $
 ```
 
@@ -28,15 +27,13 @@ We provide aliases and variants for Typst's built-in symbols:
 | `verum`, `falsum` | `sym.top`, `sym.bot` | $\top,\ \bot$ |
 | `nand`, `nor` | `sym.arrow.t`, `sym.arrow.b` | $\uparrow,\ \downarrow$ |
 
-We also add the following notation and typesetting helpers:
+We also add the following notation:
 
 | Name | Preview |
 | --- | --- |
 | `strictif` | $\mathrel{⥽}$ |
 | `boxright`, `diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
 | `oldneg` | $\mathord{\sim}$ |
-| `denote(x)` | $\mathopen{⟦}x\mathclose{⟧}$ |
-| `cornerquote(x)` | $\ulcorner x \urcorner$ |
 
 ## Optional shorthands
 
@@ -72,12 +69,6 @@ This package is maintained using:
 
 - [Typush](https://github.com/Vncntvx/typush) - for publishing to the Typst package registry.
 - [Typst Upgrade](https://github.com/Coekjan/typst-upgrade) - for upgrading Typst packages.
-
-## Limitations
-
-- `cornerquote` uses Typst's native corner delimiters, which may not align with
-the top of tall expressions such as fractions. See
-[typst/typst#5071](https://github.com/typst/typst/issues/5071).
 
 ## License
 

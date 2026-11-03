@@ -40,28 +40,6 @@
 /// Traditional tilde negation (∼), with ordinary-symbol spacing.
 #let oldneg = math.class("normal", sym.tilde.op)
 
-/// Wraps content in semantic evaluation brackets ⟦…⟧.
-///
-/// - body (content): The expression to enclose.
-/// - size (relative): Bracket size relative to the height of the expression.
-/// -> content
-#let denote(body, size: 100%) = math.lr(
-  sym.bracket.l.stroked + body + sym.bracket.r.stroked,
-  size: size,
-)
-
-/// Wraps content in corner quotes ⌜…⌝, inheriting the surrounding math style.
-///
-/// Tall expressions follow Typst's native delimiter positioning.
-///
-/// - body (content): The expression to enclose.
-/// - size (relative): Quote size relative to the height of the expression.
-/// -> content
-#let cornerquote(body, size: 100%) = math.lr(
-  sym.corner.l.t + body + sym.corner.r.t,
-  size: size,
-)
-
 // Axis-centering approach inspired by egreg's answer:
 // https://tex.stackexchange.com/questions/139546/is-there-a-logic-symbol-for-counterfactuals
 
