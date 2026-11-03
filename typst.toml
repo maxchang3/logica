@@ -1,6 +1,7 @@
 [package]
 name = "logica"
 version = "0.0.1"
+compiler = "0.15.1"
 entrypoint = "lib.typ"
 authors = ["MaxChang3"]
 license = "MIT"
@@ -8,4 +9,4 @@ description = "Extends Typst with logic notation and optional math shorthands."
 keywords = ["logic", "notation", "modal-logic", "shorthands"]
 categories = ["utility"]
 disciplines = ["mathematics", "philosophy", "computer-science"]
-exclude = ["/examples/**"]
+exclude = ["/examples/**", "/tests/**"]

@@ -2,3 +2,4 @@
 /examples/*.pdf
 /examples/*.svg
 /examples/*.png
+/tests/__pycache__/

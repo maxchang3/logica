@@ -1,4 +1,4 @@
-#import "@preview/logica:0.0.1": *
+#import "../lib.typ": *
 #set page(width: 180mm, height: auto, margin: 15mm)
 
 = logica 0.0.1
@@ -16,6 +16,16 @@ $ phi nand psi quad phi nor psi $
 Counterfactuals:
 $ A boxright B quad A Diamondright B $
 $ X_(A boxright B) quad scripts(boxright)_"PC" $
+
+Corner quotes:
+$ cornerquote(2^2) quad cornerquote(phi -> psi) $
+$ op("Prov")_T (cornerquote(phi)) quad cornerquote(cornerquote(phi)) $
+$ X_(cornerquote(phi)) quad X_(Y_(cornerquote(phi))) $
+
+Drawn turnstiles:
+$ Gamma turnstile(below: L) phi quad Gamma turnstile(horizontal: 2, below: "LC", above: x comma y comma z comma w) phi $
+$ Gamma turnstile(left: 2, negated: #true) phi quad A turnstile(right: 1) B $
+$ X_(A turnstile() B) quad X_(Y_(A turnstile() B)) $
 
 Scoped shorthands:
 #logical-shorthands[
