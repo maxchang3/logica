@@ -19,7 +19,7 @@
 ///
 /// Labels extend the horizontal strokes as needed. Dimensions follow the
 /// surrounding math size, including subscripts and superscripts.
-/// The default math axis is a geometric approximation; use `axis` to adjust it.
+/// The default math axis follows the current math font; use `axis` to override it.
 /// PDF copying behavior can vary between readers.
 ///
 /// - left (int, content): Number of left vertical strokes, from 0 to 3.
@@ -39,7 +39,8 @@
 /// - gap (length): Clear space between parallel strokes.
 /// - label-gap (length): Clear space between labels and horizontal strokes.
 /// - label-padding (length): Padding on each side of a label.
-/// - axis (length): Height of the symbol's center above the baseline.
+/// - axis (length, auto): Height of the symbol's center above the baseline.
+///   Defaults to `auto`, which measures the current font's math axis.
 /// - paint (color, gradient, auto): Stroke paint. Defaults to `auto`, which inherits the text fill.
 /// -> content
 #let turnstile(
@@ -56,7 +57,7 @@
   gap: 0.14em,
   label-gap: 0.1em,
   label-padding: 0.15em,
-  axis: 0.25em,
+  axis: auto,
   paint: auto,
 ) = {
   let count(n) = {
@@ -92,7 +93,21 @@
     let gap = gap.to-absolute()
     let label-gap = label-gap.to-absolute()
     let label-padding = label-padding.to-absolute()
-    let axis = axis.to-absolute()
+    let axis = if axis == auto {
+      // A single large-class glyph is centered on the font's math axis.
+      // Measure its ascent and descent with struts sharing its baseline.
+      let probe = text(
+        size: em,
+        top-edge: "bounds",
+        bottom-edge: "bounds",
+        math.equation(block: false, numbering: none, math.inline(math.class("large", sym.bar.v))),
+      )
+      let extent(baseline) = {
+        let strut = box(width: 0pt, height: 2 * em, baseline: baseline)
+        measure(text(top-edge: "bounds", bottom-edge: "bounds", [#probe#strut])).height - 2 * em
+      }
+      (extent(top) - extent(bottom)) / 2
+    } else { axis.to-absolute() }
     assert(
       width > 0pt and height > 0pt and thickness > 0pt and gap >= 0pt and label-gap >= 0pt and label-padding >= 0pt,
       message: "turnstile: dimensions must be positive (gaps may be zero)",

@@ -6,6 +6,7 @@
 #for (index, font) in ("New Computer Modern Math", "STIX Two Math").enumerate() {
   if index > 0 { pagebreak() }
   set text(font: font)
+  show math.equation: set text(font: font)
   heading(level: 1)[Turnstile · stress checks]
   text(font)
   parbreak()

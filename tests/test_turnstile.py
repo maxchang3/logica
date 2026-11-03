@@ -58,7 +58,7 @@ class TurnstileTests(unittest.TestCase):
                 for horizontal in range(4):
                     for right in range(4):
                         for negated in (False, True):
-                            pages.append(f'''#set text(font: "{font}")
+                            pages.append(f'''#show math.equation: set text(font: "{font}")
 #math.equation(block: true, turnstile(left: {left}, horizontal: {horizontal}, right: {right}, negated: {str(negated).lower()}))''')
                             expected.append((negative if negated else positive).get((left, horizontal, right), ""))
         src = self.source('#set page(width: 100mm, height: 20mm, margin: 2mm)\n' + "\n#pagebreak()\n".join(pages))
@@ -114,7 +114,8 @@ $ script(turnstile(horizontal: 2)) quad sscript(turnstile(negated: #true)) $
             normal_sizes = []
             for size in (8, 12, 24):
                 with self.subTest(font=font, size=size):
-                    frames = self.metrics(f'''#set text(font: "{font}", size: {size}pt)
+                    frames = self.metrics(f'''#set text(size: {size}pt)
+#show math.equation: set text(font: "{font}")
 $ turnstile() quad script(turnstile()) quad sscript(turnstile()) $
 $ tack.r quad script(tack.r) quad sscript(tack.r) $
 #context metadata((
@@ -130,6 +131,39 @@ $ tack.r quad script(tack.r) quad sscript(tack.r) $
             for dimension in ("w", "h"):
                 self.assertAlmostEqual(normal_sizes[1][dimension] / normal_sizes[0][dimension], 1.5, delta=0.003)
                 self.assertAlmostEqual(normal_sizes[2][dimension] / normal_sizes[0][dimension], 3, delta=0.003)
+
+    def test_math_axis_and_manual_override(self):
+        # Check the baseline of the final drawing against font MATH AxisHeight,
+        # including each font's script scaling and explicit axis overrides.
+        for font, font_axis in (("New Computer Modern Math", 0.25), ("STIX Two Math", 0.258)):
+            for size in (8, 12, 24):
+                with self.subTest(font=font, size=size):
+                    pages = []
+                    expected_axes = []
+                    for style in ("inline", "display", "script", "sscript"):
+                        for args, axis in (("", None), ("axis: auto", None),
+                                           ("axis: 0.1em", 0.1), ("axis: 0pt", 0),
+                                           ("axis: -0.1em", -0.1), ("axis: 3pt", "absolute")):
+                            pages.append(f'#math.equation(block: true, math.{style}(turnstile({args})))')
+                            expected_axes.append(font_axis if axis is None else axis)
+                    src = self.source(f'''#set text(size: {size}pt)
+#show math.equation: set text(font: "{font}")
+#show box: it => {{
+  if it.width.length > 0pt {{
+    metadata((height: it.height.length.pt(), baseline: it.baseline.shift.length.pt()))
+  }}
+  it
+}}
+''' + "\n".join(pages))
+                    result = self.run_typst("eval", "query(metadata).map(it => it.value)", "--in", src)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    frames = json.loads(result.stdout)
+                    self.assertEqual(len(frames), len(expected_axes))
+                    for frame, expected in zip(frames, expected_axes):
+                        em = frame["height"] / 0.72
+                        actual = frame["height"] / 2 - frame["baseline"]
+                        axis = 3 if expected == "absolute" else expected * em
+                        self.assertAlmostEqual(actual, axis, places=6)
 
     def test_label_extension_and_empty_labels(self):
         frames = self.metrics('''
@@ -203,7 +237,7 @@ $ turnstile(horizontal: 2, negated: #true) quad turnstile(paint: #rgb("ab1234"))
                     cases.append(("STIX Two Math", left, horizontal, right, negated, extra))
         pages = []
         for font, left, horizontal, right, negated, extra in cases:
-            pages.append(f'''#set text(font: "{font}")
+            pages.append(f'''#show math.equation: set text(font: "{font}")
 #math.equation(block: true, turnstile(left: {left}, horizontal: {horizontal}, right: {right},
   negated: {str(negated).lower()}, {extra} copy-text: none, paint: rgb("12ab34")))''')
         src = self.source("\n#pagebreak()\n".join(pages))
