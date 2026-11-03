@@ -28,7 +28,7 @@ See [examples/demo.typ](examples/demo.typ) for a complete example.
 
 We provide aliases and variants for Typst's built-in symbols:
 
-| Name | Built-in symbol | Preview |
+| Notation | Built-in symbol | Preview |
 | --- | --- | --- |
 | `Box`, `Diamond` | `sym.square`, `sym.diamond` | ![Necessity and possibility](assets/modal.svg) |
 | `verum`, `falsum` | `sym.top`, `sym.bot` | ![Truth and falsity](assets/truth.svg) |
@@ -36,7 +36,7 @@ We provide aliases and variants for Typst's built-in symbols:
 
 We also add the following notation:
 
-| Name | Preview |
+| Notation | Preview |
 | --- | --- |
 | `strictif` | ![Strict implication](assets/strictif.svg) |
 | `Boxright`, `Diamondright` | ![Counterfactual arrows](assets/counterfactuals.svg) |
