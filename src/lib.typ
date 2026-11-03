@@ -91,7 +91,6 @@
     // One vertical stroke.
     ($|!-$, sym.tack.r.not),
     ($|-$, sym.tack.r),
-    ($|==$, sym.tack.rrr),
     ($|!=$, sym.tack.rr.not),
     ($|=$, sym.tack.rr),
   )

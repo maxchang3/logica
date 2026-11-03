@@ -16,7 +16,7 @@
         ($|=$, sym.tack.rr), ($|!=$, sym.tack.rr.not),
         ($||-$, sym.forces), ($||!-$, sym.forces.not),
         ($||=$, symbol("⊫")), ($||!=$, symbol("⊯")),
-        ($|||-$, symbol("⊪")), ($|==$, sym.tack.rrr),
+        ($|||-$, symbol("⊪")),
       ) {
         let base = if expected { output } else { input.body }
         (
