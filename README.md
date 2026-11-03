@@ -2,6 +2,23 @@
 
 Extends Typst with logic notation and optional math shorthands.
 
+## Quick Start
+
+```typst
+#import "@preview/logica:0.0.1": *
+
+$ Box phi -> Diamond phi $
+$ corner(phi -> psi) $
+$ Gamma turnstile(horizontal: 2, above: x comma y comma z comma w, below: "LC") phi $
+
+#show: logica-shorthands
+$ [] phi -> <> phi quad Gamma |- phi $
+```
+
+<p align="center">
+	<img src="assets/quick-start.svg" alt="Quick Start: modal symbols, corner quotes, a labeled turnstile, and optional shorthands">
+</p>
+
 See [examples/demo.typ](examples/demo.typ) for a complete example.
 
 ## Notation

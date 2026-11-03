@@ -3,6 +3,14 @@
 #set text(size: 16pt)
 
 #let previews = (
+  quick-start: [
+    $ Box phi -> Diamond phi $
+    $ corner(phi -> psi) $
+    $ Gamma turnstile(horizontal: 2, above: x comma y comma z comma w, below: "LC") phi $
+
+    #show: logica-shorthands
+    $ [] phi -> <> phi quad Gamma |- phi $
+  ],
   modal: $Box quad Diamond$,
   truth: $verum quad falsum$,
   nand-nor: $nand quad nor$,
