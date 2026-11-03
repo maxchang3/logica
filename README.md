@@ -93,6 +93,7 @@ This package is maintained using:
 
 - [Typush](https://github.com/Vncntvx/typush) - for publishing to the Typst package registry.
 - [Typst Upgrade](https://github.com/Coekjan/typst-upgrade) - for upgrading Typst packages.
+- [Tytanic](https://github.com/typst-community/tytanic) - for running tests
 
 ## License
 
