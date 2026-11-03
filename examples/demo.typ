@@ -4,10 +4,7 @@
 = logica 0.0.1
 
 Symbols:
-$ Gamma vdash phi quad Gamma vdash.not psi quad Gamma vDdash phi $
-$ Gamma vDash phi quad Gamma vDash.not psi $
-$ phi dashv Gamma quad Gamma Vdash phi quad Gamma Vdash.not psi quad Gamma Vvdash phi $
-$ Gamma VDash phi quad Gamma VDash.not psi $
+
 $ Box phi -> Diamond phi quad phi strictif psi $
 $ verum quad falsum $
 $ oldneg phi quad oldneg oldneg phi $
@@ -37,4 +34,4 @@ Scoped shorthands:
 ]
 
 Outside shorthand scope:
-$ [] quad <> quad Gamma tack.r phi $
+$ [] quad <> quad Gamma |- phi $

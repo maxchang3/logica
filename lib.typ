@@ -14,43 +14,6 @@
 
 #import "turnstile.typ": turnstile
 
-/// Single right turnstile, with a negated variant.
-/// -> symbol
-#let vdash = symbol(
-  sym.tack.r,
-  ("not", sym.tack.r.not),
-)
-
-/// Left turnstile.
-/// -> symbol
-#let dashv = sym.tack.l
-
-/// One vertical bar and two horizontal bars, with a negated variant.
-/// -> symbol
-#let vDash = symbol(
-  sym.tack.rr,
-  ("not", sym.tack.rr.not),
-)
-
-/// Two vertical bars and one horizontal bar, with a negated variant.
-/// -> symbol
-#let Vdash = sym.forces
-
-/// Two vertical bars and two horizontal bars, with a negated variant.
-/// -> symbol
-#let VDash = symbol(
-  "⊫",
-  ("not", "⊯"),
-)
-
-/// Three vertical bars and one horizontal bar.
-/// -> symbol
-#let Vvdash = symbol("⊪")
-
-/// One vertical bar and three horizontal bars.
-/// -> symbol
-#let vDdash = sym.tack.rrr
-
 /// Fish-hook notation for strict implication.
 /// -> symbol
 #let strictif = symbol("⥽")
@@ -105,7 +68,6 @@
 /// Enables optional logic shorthands within the supplied content.
 ///
 /// Use with `#show: logical-shorthands` or call directly for a local scope.
-/// Requires `@preview/quick-maths:0.2.1`.
 ///
 /// - body (content): The content in which shorthands are enabled.
 /// -> content
@@ -113,12 +75,25 @@
   import "@preview/quick-maths:0.2.1": shorthands
 
   show: shorthands.with(
+    // Modal operators.
     ($[]$, Box),
     ($<>$, Diamond),
-    ($|!-$, vdash.not),
-    ($|-$, vdash),
-    ($|!=$, vDash.not),
-    ($|=$, vDash),
+
+    // Three vertical strokes.
+    ($|||-$, symbol("⊪")),
+
+    // Two vertical strokes.
+    ($||!-$, sym.forces.not),
+    ($||-$, sym.forces),
+    ($||!=$, symbol("⊯")),
+    ($||=$, symbol("⊫")),
+
+    // One vertical stroke.
+    ($|!-$, sym.tack.r.not),
+    ($|-$, sym.tack.r),
+    ($|==$, sym.tack.rrr),
+    ($|!=$, sym.tack.rr.not),
+    ($|=$, sym.tack.rr),
   )
 
   body
