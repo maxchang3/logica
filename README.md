@@ -54,7 +54,8 @@ $ X_(cornerquote(phi)) $
 	<img src="assets/cornerquotes.svg" alt="Corner quotes around a power, an implication, and a subscript">
 </p>
 
-Powered by [mannot](https://typst.app/universe/package/mannot/), see [typst/typst#5071](https://github.com/typst/typst/issues/5071) and https://logicmatters.net/latex-for-logicians/corner-quotes.html.
+
+Powered by [mannot](https://typst.app/universe/package/mannot/), inspired by [Corner quotes for Gödel numbers](https://logicmatters.net/latex-for-logicians/corner-quotes.html). See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the underlying layout issue.
 
 ## Drawn turnstiles
 
