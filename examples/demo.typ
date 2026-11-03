@@ -25,7 +25,7 @@ $ Gamma turnstile(left: 2, negated: #true) phi quad A turnstile(right: 1) B $
 $ X_(A turnstile() B) quad X_(Y_(A turnstile() B)) $
 
 Scoped shorthands:
-#logical-shorthands[
+#logica-shorthands[
   $ Gamma |- phi quad Gamma |!- psi $
   $ Gamma |= phi quad Gamma |!= psi $
   $ Gamma |-_L phi quad Gamma |=_M phi $

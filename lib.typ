@@ -67,11 +67,11 @@
 
 /// Enables optional logic shorthands within the supplied content.
 ///
-/// Use with `#show: logical-shorthands` or call directly for a local scope.
+/// Use with `#show: logica-shorthands` or call directly for a local scope.
 ///
 /// - body (content): The content in which shorthands are enabled.
 /// -> content
-#let logical-shorthands(body) = {
+#let logica-shorthands(body) = {
   import "@preview/quick-maths:0.2.1": shorthands
 
   show: shorthands.with(

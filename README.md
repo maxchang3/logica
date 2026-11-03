@@ -68,7 +68,7 @@ Inspired by the LaTeX [turnstile package](https://ctan.org/pkg/turnstile).
 Enable shorthands in the current scope:
 
 ```typst
-#show: logical-shorthands
+#show: logica-shorthands
 
 $
 Gamma |- phi quad Gamma |!- psi \

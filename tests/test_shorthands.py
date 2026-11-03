@@ -12,14 +12,14 @@ class ShorthandTests(unittest.TestCase):
     def setUp(self):
         if not shutil.which('pdftotext'):
             self.skipTest('Poppler pdftotext is required for shorthand output checks')
-        folder = tempfile.TemporaryDirectory(prefix='logical-shorthands-')
+        folder = tempfile.TemporaryDirectory(prefix='logica-shorthands-')
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
 
     def render(self, pages):
         source = self.folder / 'check.typ'
         source.write_text(
-            f'#import "{ROOT / "lib.typ"}": logical-shorthands\n'
+            f'#import "{ROOT / "lib.typ"}": logica-shorthands\n'
             '#set page(width: 150mm, height: 30mm, margin: 5mm)\n'
             + '\n#pagebreak()\n'.join(pages)
         )
@@ -48,7 +48,7 @@ class ShorthandTests(unittest.TestCase):
             for expression in (f'Gamma {shorthand} phi', shorthand,
                                f'Gamma {shorthand}_L phi',
                                f'frac(Gamma {shorthand} phi, x)'):
-                pages.append(f'#logical-shorthands[$ {expression} $]')
+                pages.append(f'#logica-shorthands[$ {expression} $]')
                 expected.append(symbol)
         actual = self.render(pages)
         self.assertEqual(len(actual), len(expected))
@@ -60,9 +60,9 @@ class ShorthandTests(unittest.TestCase):
 
     def test_scope_and_modal_operators(self):
         actual = self.render([
-            '#logical-shorthands[$ [] phi -> <> phi quad Gamma |- phi $]',
+            '#logica-shorthands[$ [] phi -> <> phi quad Gamma |- phi $]',
             '$ [] phi -> <> phi quad Gamma |- phi $',
-            '#{\n show: logical-shorthands\n $ [] phi -> <> phi quad Gamma |- phi $\n}',
+            '#{\n show: logica-shorthands\n $ [] phi -> <> phi quad Gamma |- phi $\n}',
         ])
         self.assertEqual(len(actual), 3)
         for index in (0, 2):
@@ -74,10 +74,10 @@ class ShorthandTests(unittest.TestCase):
 
     def test_spaced_bars_remain_available(self):
         actual = self.render([
-            '#logical-shorthands[$ || -x || $]',
-            '#logical-shorthands[$ ||x|| = 1 $]',
-            '#logical-shorthands[$ |x| - y $]',
-            '#logical-shorthands[$ A || B $]',
+            '#logica-shorthands[$ || -x || $]',
+            '#logica-shorthands[$ ||x|| = 1 $]',
+            '#logica-shorthands[$ |x| - y $]',
+            '#logica-shorthands[$ A || B $]',
         ])
         self.assertEqual(len(actual), 4)
         self.assertTrue(all(not any(c in text for c in '⊢⊬⊨⊭⊩⊮⊫⊯⊪⫢') for text in actual))
