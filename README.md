@@ -68,8 +68,7 @@ See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the under
 `turnstile(...)` typesets turnstile notation with configurable horizontal and
 vertical strokes.
 
-Use `below` to name the logic and `above` for additional information, such as
-which variables may vary. The crossbar extends to fit the centered labels.
+Use `above` and `below` to add centered labels. The crossbar extends to fit them.
 
 ```typst
 #import "@preview/logica:0.0.1": turnstile

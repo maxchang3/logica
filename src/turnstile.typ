@@ -20,7 +20,7 @@
 
 /// Typesets turnstile notation with configurable horizontal and vertical strokes.
 ///
-/// Use `below` to name the logic and `above` for additional information, such as which variables may vary. The crossbar extends to fit the centered labels.
+/// Use `above` and `below` to add centered labels. The crossbar extends to fit them.
 ///
 /// #example(`$ Gamma turnstile(horizontal: 2, above: x comma y comma z comma w, below: "LC") phi $`)
 ///
