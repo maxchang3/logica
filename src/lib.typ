@@ -58,8 +58,21 @@
 /// Enables optional logic shorthands within the supplied content.
 ///
 /// Use with `#show: logica-shorthands` or call directly for a local scope.
-///
-/// - body (content): The content in which shorthands are enabled.
+/// 
+/// You can use the following shorthands:
+/// 
+/// - `$[]$` with $square$
+/// - `$<>$` with $diamond$
+/// - `$|||-$` with $#symbol("⊪")$
+/// - `$||!-$` with $forces.not$
+/// - `$||-$` with $forces$
+/// - `$||!=$` with $#symbol("⊯")$
+/// - `$||=$` with $#symbol("⊫")$
+/// - `$|!-$` with $tack.r.not$
+/// - `$|-$` with $tack.r$
+/// - `$|!=$` with $tack.rr.not$
+/// - `$|=$` with $tack.rr$
+/// 
 /// -> content
 #let logica-shorthands(body) = {
   import "@preview/quick-maths:0.2.1": shorthands
