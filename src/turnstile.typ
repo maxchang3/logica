@@ -19,7 +19,6 @@
 )
 
 /// Typesets turnstile notation with configurable horizontal and vertical strokes.
-/// In logic, turnstiles commonly express consequence relations, such as $tack.r$ for derivability and $tack.rr$ for semantic entailment.
 ///
 /// Use `below` to name the logic and `above` for additional information, such as which variables may vary. The crossbar extends to fit the centered labels.
 ///
