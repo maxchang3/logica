@@ -77,48 +77,4 @@
 /// #example(`$ A Diamondright B $`)
 #let Diamondright = _counterfactual(sym.diamond, 0.16em)
 
-/// Enables optional logic shorthands within the supplied content.
-///
-/// Use with `#show: logica-shorthands` or call directly for a local scope.
-/// 
-/// You can use the following shorthands:
-/// 
-/// - `$[]$` with $square$
-/// - `$<>$` with $diamond$
-/// - `$|||-$` with $#symbol("⊪")$
-/// - `$||!-$` with $forces.not$
-/// - `$||-$` with $forces$
-/// - `$||!=$` with $#symbol("⊯")$
-/// - `$||=$` with $#symbol("⊫")$
-/// - `$|!-$` with $tack.r.not$
-/// - `$|-$` with $tack.r$
-/// - `$|!=$` with $tack.rr.not$
-/// - `$|=$` with $tack.rr$
-/// 
-/// -> content
-#let logica-shorthands(body) = {
-  import "@preview/quick-maths:0.2.1": shorthands
-
-  show: shorthands.with(
-    // Modal operators.
-    ($[]$, Box),
-    ($<>$, Diamond),
-
-    // Three vertical strokes.
-    ($|||-$, symbol("⊪")),
-
-    // Two vertical strokes.
-    ($||!-$, sym.forces.not),
-    ($||-$, sym.forces),
-    ($||!=$, symbol("⊯")),
-    ($||=$, symbol("⊫")),
-
-    // One vertical stroke.
-    ($|!-$, sym.tack.r.not),
-    ($|-$, sym.tack.r),
-    ($|!=$, sym.tack.rr.not),
-    ($|=$, sym.tack.rr),
-  )
-
-  body
-}
+#import "shorthands.typ": logica-shorthands
