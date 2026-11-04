@@ -1,5 +1,7 @@
 # Tests
 
+We use [Tytanic](https://github.com/typst-community/tytanic) for running tests. To run all tests, use:
+
 ```sh
 tt --use-system-fonts run --warnings promote
 ```
