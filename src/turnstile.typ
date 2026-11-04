@@ -21,7 +21,6 @@
 /// Labels extend the horizontal strokes as needed. Dimensions follow the
 /// surrounding math size, including subscripts and superscripts.
 /// The default alignment follows the current math font; use `baseline` to override it.
-/// PDF copying behavior can vary between readers.
 ///
 /// - left (int, content): Number of left vertical strokes, from 0 to 3.
 /// - horizontal (int, content): Number of horizontal strokes, from 0 to 3.
