@@ -65,8 +65,12 @@ See [typst/typst#5071](https://github.com/typst/typst/issues/5071) for the under
 
 ## Drawn turnstiles
 
-`turnstile(...)` typesets turnstile symbols with configurable strokes and centered
-labels above and below the crossbar. The crossbar extends to fit the labels.
+`turnstile(...)` typesets turnstile notation with configurable horizontal and
+vertical strokes. In logic, turnstiles commonly express consequence relations,
+including derivability and semantic entailment.
+
+Use `below` to name the logic and `above` for additional information, such as
+which variables may vary. The crossbar extends to fit the centered labels.
 
 ```typst
 #import "@preview/logica:0.0.1": turnstile

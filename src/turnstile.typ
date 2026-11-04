@@ -1,5 +1,7 @@
 /// Drawn turnstiles with configurable strokes, labels, and math-axis placement.
 /// Inspired by the LaTeX turnstile package.
+///
+/// #example(`$ Gamma turnstile(below: L) phi $`)
 
 #import "shared/pdf-copy.typ": copy-layer
 
@@ -16,11 +18,12 @@
   "011": "⊣",
 )
 
-/// Draws a turnstile with relation spacing and optional centered labels.
+/// Typesets turnstile notation with configurable horizontal and vertical strokes.
+/// In logic, turnstiles commonly express consequence relations, such as $tack.r$ for derivability and $tack.rr$ for semantic entailment.
 ///
-/// Labels extend the horizontal strokes as needed. Dimensions follow the
-/// surrounding math size, including subscripts and superscripts.
-/// The default alignment follows the current math font; use `baseline` to override it.
+/// Use `below` to name the logic and `above` for additional information, such as which variables may vary. The crossbar extends to fit the centered labels.
+///
+/// #example(`$ Gamma turnstile(horizontal: 2, above: x comma y comma z comma w, below: "LC") phi $`)
 ///
 /// - left (int, content): Number of left vertical strokes, from 0 to 3.
 /// - horizontal (int, content): Number of horizontal strokes, from 0 to 3.

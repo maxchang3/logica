@@ -5,7 +5,8 @@
 /// Inherits the surrounding math style. Supports detached measurement.
 /// Corners stay at least `0.7em` above the baseline and rise for taller content.
 /// Internal line breaks and alignment points are unsupported.
-/// Transparent Unicode corners support PDF copying.
+///
+/// #example(`$ corner(2^2) quad corner(phi -> psi) $`)
 ///
 /// - body (content): The expression to enclose.
 /// -> content
