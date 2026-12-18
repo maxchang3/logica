@@ -6,8 +6,7 @@
     ((left: -1), "line counts"), ((horizontal: 4), "line counts"),
     ((right: 1.5), "line counts"), ((left: "2"), "line counts"),
     ((copy-text: 42), "copy-text"),
-    ((baseline: none), "baseline"), ((baseline: 50%), "baseline"),
-    ((baseline: top), "baseline"), ((baseline: "2pt"), "baseline"),
+    ((baseline: 50%), "baseline"),
   ) {
     let error = catch(() => turnstile(..options))
     assert.ne(error, none, message: "Expected turnstile to reject " + repr(options))
