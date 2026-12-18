@@ -22,7 +22,7 @@ $ [] phi -> <> phi quad Gamma |- phi $
 	<img src="assets/quick-start.svg" alt="Quick Start: modal symbols, corner quotes, a labeled turnstile, and optional shorthands">
 </p>
 
-See [examples/demo.typ](examples/demo.typ) for a complete example.
+See [examples/demo.typ](https://github.com/maxchang3/logica/blob/main/examples/demo.typ) for a complete example.
 
 ## Notation
 
@@ -47,7 +47,8 @@ We also add the following notation:
 ## Corner quotes
 
 `corner(body)` draws corner quotes that rise to fit tall expressions and
-scale in scripts.
+scale in scripts. It expects a single math expression; put line breaks and
+alignment points outside `corner(...)`.
 
 ```typst
 $ corner(2^2) quad corner(phi -> psi) $
@@ -85,6 +86,22 @@ $ A turnstile(left: 0, right: 1) B $
 
 Inspired by the LaTeX [turnstile package](https://ctan.org/pkg/turnstile).
 
+<details>
+<summary>Parameters</summary>
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `left`, `horizontal`, `right` | `1`, `1`, `0` | Stroke counts for the left stem, crossbar, and right stem (`0`–`3`). |
+| `above`, `below` | `none` | Centered labels above and below the crossbar. |
+| `width`, `height` | `0.55em`, `0.72em` | Minimum crossbar length and stem height. |
+| `thickness`, `gap` | `0.045em`, `0.14em` | Stroke thickness and spacing between parallel strokes. |
+| `label-gap`, `label-padding` | `0.1em`, `0.15em` | Vertical gap from crossbar to labels, and horizontal padding around labels. |
+| `baseline` | `auto` | Box baseline (`auto` aligns the crossbar center with the math axis). |
+| `paint` | `auto` | Stroke paint (`auto` inherits `text.fill`). |
+| `copy-text` | `auto` | Transparent PDF copy text (`auto` maps known strokes to Unicode; `none` disables). |
+
+</details>
+
 ## Optional shorthands
 
 `logica-shorthands` replaces the following sequences in math with their
@@ -120,6 +137,12 @@ $
 <p align="center">
 	<img src="assets/shorthands.svg" alt="All eleven shorthands, with examples of subscripts, superscripts, and a fraction">
 </p>
+
+You can disable either group (`modal` for `[]`/`<>`, or `turnstiles` for `|-`/`|=` etc.) with `.with(...)`:
+
+```typst
+#show: logica-shorthands.with(modal: false)
+```
 
 Powered by [quick-maths](https://github.com/EpicEricEE/typst-quick-maths).
 
