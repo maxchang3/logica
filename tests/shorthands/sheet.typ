@@ -36,6 +36,25 @@
       show: logica-shorthands
       $ [] phi -> <> phi quad Gamma |- phi $
     }
+    heading(level: 2)[Group toggles]
+    if expected {
+      $ [] phi -> <> phi quad Gamma tack.r phi $
+      $ square phi -> diamond phi quad Gamma |- phi $
+      $ [] phi -> <> phi quad Gamma |- phi $
+    } else {
+      {
+        show: logica-shorthands.with(modal: false)
+        $ [] phi -> <> phi quad Gamma |- phi $
+      }
+      {
+        show: logica-shorthands.with(turnstiles: false)
+        $ [] phi -> <> phi quad Gamma |- phi $
+      }
+      {
+        show: logica-shorthands.with(modal: false, turnstiles: false)
+        $ [] phi -> <> phi quad Gamma |- phi $
+      }
+    }
     heading(level: 2)[Spaced bars retain their native meaning]
     for body in ($|| -x ||$, $||x|| = 1$, $|x| - y$, $A || B$) {
       equation(body.body)
