@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Tytanic
+        uses: typst-community/setup-tytanic@v1
+        with:
+          tytanic-version: 0.4.1
+
+      - name: Install STIX Two Math font
+        run: |
+          mkdir -p "$RUNNER_TEMP/fonts"
+          curl -fsSL \
+            "https://raw.githubusercontent.com/stipub/stixfonts/v2.13b171/fonts/static_otf/STIXTwoMath-Regular.otf" \
+            -o "$RUNNER_TEMP/fonts/STIXTwoMath-Regular.otf"
+
+      - name: Run tests
+        run: tt --font-path "$RUNNER_TEMP/fonts" run --warnings promote
+
+      - name: Upload test diffs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-diffs
+          path: |
+            tests/**/out/**
+            tests/**/diff/**
+          if-no-files-found: ignore
