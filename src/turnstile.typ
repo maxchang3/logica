@@ -155,54 +155,60 @@
       }
       bottom-extent - (extent(top) - extent(bottom)) / 2
     } else { baseline }
-    let bar(dx, dy, width, height) = place(_origin, dx: side-bearing + dx, dy: dy, rect(
+    let bar(dx, dy, width, height) = place(_origin, dx: dx, dy: dy, rect(
       width: width,
       height: height,
       fill: ink,
       stroke: none,
     ))
-    box(width: total-width + 2 * side-bearing, height: top-extent + bottom-extent, baseline: baseline, {
-      if copy-text != none and copy-text != "" {
-        // Match the selection width to the drawn symbol, including stretched
-        // horizontal strokes. Resolve font size explicitly because the nested
-        // equation starts a new math-size context. Labels remain separate text.
-        let copy-content = copy-layer(copy-text, em)
-        let copy-size = measure(copy-content)
-        if copy-size.width > 0pt {
-          place(_origin, dx: side-bearing, dy: top-extent - copy-size.height / 2, scale(
-            x: total-width / copy-size.width * 100%,
-            y: 100%,
-            origin: _origin,
-            reflow: true,
-            copy-content,
-          ))
+    box(
+      width: total-width + 2 * side-bearing,
+      height: top-extent + bottom-extent,
+      inset: (x: side-bearing),
+      baseline: baseline,
+      {
+        if copy-text != none and copy-text != "" {
+          // Match the selection width to the drawn symbol, including stretched
+          // horizontal strokes. Resolve font size explicitly because the nested
+          // equation starts a new math-size context. Labels remain separate text.
+          let copy-content = copy-layer(copy-text, em)
+          let copy-size = measure(copy-content)
+          if copy-size.width > 0pt {
+            place(_origin, dx: 0pt, dy: top-extent - copy-size.height / 2, scale(
+              x: total-width / copy-size.width * 100%,
+              y: 100%,
+              origin: _origin,
+              reflow: true,
+              copy-content,
+            ))
+          }
         }
-      }
-      for i in range(left) {
-        bar(i * (thickness + gap), top-extent - height / 2, thickness, height)
-      }
-      for i in range(horizontal) {
-        bar(horizontal-start, top-extent - horizontal-half + i * (thickness + gap), horizontal-width, thickness)
-      }
-      for i in range(right) {
-        bar(horizontal-end - thickness + i * (thickness + gap), top-extent - height / 2, thickness, height)
-      }
-      if above != none {
-        place(
-          _origin,
-          dx: side-bearing + horizontal-start + (horizontal-width - upper-size.width) / 2,
-          dy: top-extent - horizontal-half - label-gap - upper-size.height,
-          upper,
-        )
-      }
-      if below != none {
-        place(
-          _origin,
-          dx: side-bearing + horizontal-start + (horizontal-width - lower-size.width) / 2,
-          dy: top-extent + horizontal-half + label-gap,
-          lower,
-        )
-      }
-    })
+        for i in range(left) {
+          bar(i * (thickness + gap), top-extent - height / 2, thickness, height)
+        }
+        for i in range(horizontal) {
+          bar(horizontal-start, top-extent - horizontal-half + i * (thickness + gap), horizontal-width, thickness)
+        }
+        for i in range(right) {
+          bar(horizontal-end - thickness + i * (thickness + gap), top-extent - height / 2, thickness, height)
+        }
+        if above != none {
+          place(
+            _origin,
+            dx: horizontal-start + (horizontal-width - upper-size.width) / 2,
+            dy: top-extent - horizontal-half - label-gap - upper-size.height,
+            upper,
+          )
+        }
+        if below != none {
+          place(
+            _origin,
+            dx: horizontal-start + (horizontal-width - lower-size.width) / 2,
+            dy: top-extent + horizontal-half + label-gap,
+            lower,
+          )
+        }
+      },
+    )
   })
 }
