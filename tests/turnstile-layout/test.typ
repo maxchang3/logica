@@ -29,6 +29,17 @@
       assert(long.width > short.width)
       assert.eq(long, bounds($turnstile(above: "A much longer logic name")$))
       assert.eq(plain, bounds($turnstile(below: #[])$))
+      assert.eq(
+        bounds($turnstile(width: #0.1em, height: #0.1em)$),
+        bounds($turnstile(width: #0.1em, height: #0.1em, above: #[], below: #[])$),
+      )
+      {
+        set math.equation(block: true, numbering: "(1)")
+        assert.eq(
+          bounds(math.equation(block: false, $turnstile(above: A, below: L)$)),
+          bounds($turnstile(above: A, below: L)$),
+        )
+      }
     }
 
     for style in (math.inline, math.display, math.script, math.sscript) {

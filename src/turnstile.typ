@@ -111,16 +111,18 @@
     // on script-level symbols use scriptscript, which is the smallest style.
     let label-style = if em / text.size < 0.99 { math.sscript } else { math.script }
     let label(body) = if body == none { [] } else {
-      text(top-edge: "bounds", bottom-edge: "bounds", math.equation(label-style(body)))
+      text(top-edge: "bounds", bottom-edge: "bounds", math.equation(block: false, numbering: none, label-style(body)))
     }
     let upper = label(above)
     let lower = label(below)
     let upper-size = measure(upper)
     let lower-size = measure(lower)
+    let has-upper = upper-size.width > 0pt or upper-size.height > 0pt
+    let has-lower = lower-size.width > 0pt or lower-size.height > 0pt
     // Keep closing stems inside the box even when width is below stroke thickness.
     let label-width = (
       calc.max(upper-size.width, lower-size.width)
-        + if above != none or below != none { 2 * label-padding } else { 0pt }
+        + if has-upper or has-lower { 2 * label-padding } else { 0pt }
     )
     let horizontal-width = calc.max(width, thickness, label-width)
     let span(n) = if n == 0 { 0pt } else { n * thickness + (n - 1) * gap }
@@ -130,11 +132,11 @@
     let stem-half = if left + right == 0 { 0pt } else { height / 2 }
     let top-extent = calc.max(
       stem-half,
-      horizontal-half + if above == none { 0pt } else { label-gap + upper-size.height },
+      horizontal-half + if has-upper { label-gap + upper-size.height } else { 0pt },
     )
     let bottom-extent = calc.max(
       stem-half,
-      horizontal-half + if below == none { 0pt } else { label-gap + lower-size.height },
+      horizontal-half + if has-lower { label-gap + lower-size.height } else { 0pt },
     )
     let horizontal-start = calc.max(0pt, left-span - thickness)
     let horizontal-end = horizontal-start + horizontal-width
@@ -178,7 +180,6 @@
               x: total-width / copy-size.width * 100%,
               y: 100%,
               origin: _origin,
-              reflow: true,
               copy-content,
             ))
           }
@@ -192,7 +193,7 @@
         for i in range(right) {
           bar(horizontal-end - thickness + i * (thickness + gap), top-extent - height / 2, thickness, height)
         }
-        if above != none {
+        if has-upper {
           place(
             _origin,
             dx: horizontal-start + (horizontal-width - upper-size.width) / 2,
@@ -200,7 +201,7 @@
             upper,
           )
         }
-        if below != none {
+        if has-lower {
           place(
             _origin,
             dx: horizontal-start + (horizontal-width - lower-size.width) / 2,

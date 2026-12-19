@@ -1,4 +1,19 @@
+#import "@preview/mannot:0.4.0": core-mark
 #import "shared/pdf-copy.typ": copy-layer
+
+#let _align-point = $&$.body.func()
+
+#let _has-layout-break(it) = {
+  if type(it) == content {
+    if it.func() in (linebreak, _align-point) { return true }
+    return it.fields().values().any(_has-layout-break)
+  } else if type(it) == array {
+    return it.any(_has-layout-break)
+  } else if type(it) == dictionary {
+    return it.values().any(_has-layout-break)
+  }
+  false
+}
 
 /// Draws top-aligned corner quotes around a single math expression.
 ///
@@ -11,21 +26,8 @@
 /// - body (content): The expression to enclose.
 /// -> content
 #let corner(body) = {
-  import "@preview/mannot:0.4.0": core-mark
-  let align-point = $&$.body.func()
-  let has-layout-break(it) = {
-    if type(it) == content {
-      if it.func() in (linebreak, align-point) { return true }
-      return it.fields().values().any(has-layout-break)
-    } else if type(it) == array {
-      return it.any(has-layout-break)
-    } else if type(it) == dictionary {
-      return it.values().any(has-layout-break)
-    }
-    false
-  }
   assert(
-    not has-layout-break(body),
+    not _has-layout-break(body),
     message: "corner expects a single math expression; "
       + "put line breaks and alignment points outside the quotes",
   )
@@ -35,10 +37,18 @@
     let arm = 0.2 * em
     let gap = 0.08 * em
     let min-height = 0.7 * em
-    let stroke = (paint: text.fill, thickness: 0.045 * em, cap: "square")
+    let thickness = 0.045 * em
+    let half = thickness / 2
+    let stroke = (paint: text.fill, thickness: thickness, cap: "butt", join: "miter")
     let mark(flipped: false) = box(width: arm, height: arm, {
-      place(top + left, line(length: arm, stroke: stroke))
-      place(top + left, dx: if flipped { arm } else { 0pt }, line(end: (0pt, arm), stroke: stroke))
+      let x-outer = if flipped { arm - half } else { half }
+      let x-inner = if flipped { 0pt } else { arm }
+      place(top + left, curve(
+        stroke: stroke,
+        curve.move((x-outer, arm)),
+        curve.line((x-outer, half)),
+        curve.line((x-inner, half)),
+      ))
     })
     // Keep Unicode text for PDF copying without changing the visible geometry.
     let copy-space(glyph) = box(
